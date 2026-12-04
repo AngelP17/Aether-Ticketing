@@ -59,6 +59,8 @@ Styled Excel for queue/incidents/audit including current decision fields and gra
 - **Authenticated Operations UI** — Login flow, protected routes, logout, persisted notifications, and JWT-backed user validation
 - **Phase 8 Competitor Parity** — Full email (outbound + inbound stub), WebSocket realtime, customer portal (submit/status), KB/articles, webhooks, SLA policies, RBAC extensions, dashboard builder scaffolding, theme prefs. See Phase 8 in docs/implementation/phased-roadmap.md.
 
+See the [claim-to-proof ledger](docs/CLAIMS.md) for local reproduction and limitations.
+
 ## Architecture
 
 ```mermaid

@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import Boolean, Column, Date, DateTime, ForeignKey, Integer, String, Text, JSON
+from sqlalchemy import Boolean, Column, Date, DateTime, ForeignKey, Integer, String, Text, JSON, true
 from sqlalchemy.orm import relationship
 
 from infrastructure.db.base import Base
@@ -32,7 +32,7 @@ class Ticket(Base):
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, index=True)
     resolved_at = Column(DateTime, nullable=True)
     source_system = Column(String(50), default="import")
-    is_active = Column(Boolean, default=True, index=True)
+    is_active = Column(Boolean, default=True, server_default=true(), index=True)
     # Phase for OSS hybrid: custom fields for forms, integrations (device attrs, Jira parity, etc.)
     # JSON for flexibility; can evolve to dedicated table for indexing/search later.
     custom_fields = Column(JSON, default=dict, nullable=True)

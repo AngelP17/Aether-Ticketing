@@ -173,6 +173,25 @@ def _ensure_legacy_compatibility() -> None:
                 connection.execute(text(statement))
 
         compatibility_statements = [
+            # Raw ticket inserts depend on the database default, not the ORM's
+            # Python-side default. Repair rows created with a missing default
+            # while preserving updates to explicitly inactive tickets.
+            """
+            DO $$
+            BEGIN
+                IF EXISTS (
+                    SELECT 1
+                    FROM information_schema.columns
+                    WHERE table_schema = 'public'
+                      AND table_name = 'tickets'
+                      AND column_name = 'is_active'
+                      AND column_default IS NULL
+                ) THEN
+                    ALTER TABLE tickets ALTER COLUMN is_active SET DEFAULT TRUE;
+                    UPDATE tickets SET is_active = TRUE WHERE is_active IS NULL;
+                END IF;
+            END $$;
+            """,
             """
             ALTER TABLE assignees
             ADD COLUMN IF NOT EXISTS display_name VARCHAR(100)
