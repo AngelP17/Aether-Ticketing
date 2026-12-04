@@ -15,8 +15,9 @@ jobs:
       - uses: actions/setup-python@v5.5.0
         with:
           python-version: '3.11'
-      - run: pip install -e ".[dev]"
-      - run: python -m compileall apps/api infrastructure pipelines domain scripts tests
-      - run: ruff check apps/ infrastructure/ pipelines/ domain/ scripts/ tests/
-      - run: python -m mypy --namespace-packages --explicit-package-bases apps/ infrastructure/ pipelines/ domain/ tests/ scripts/ --ignore-missing-imports
-      - run: pytest tests/ -v --tb=short --cov=apps --cov=infrastructure --cov=pipelines --cov=domain --cov-report=term-missing --cov-fail-under=35
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked --extra dev
+      - run: uv run --locked --extra dev python -m compileall apps/api infrastructure pipelines domain scripts tests
+      - run: uv run --locked --extra dev ruff check apps/ infrastructure/ pipelines/ domain/ scripts/ tests/
+      - run: uv run --locked --extra dev python -m mypy --namespace-packages --explicit-package-bases apps/ infrastructure/ pipelines/ domain/ tests/ scripts/ --ignore-missing-imports
+      - run: uv run --locked --extra dev pytest tests/ -v --tb=short --cov=apps --cov=infrastructure --cov=pipelines --cov=domain --cov-report=term-missing --cov-fail-under=35

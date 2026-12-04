@@ -34,4 +34,4 @@ jobs:
       - name: Exercise the real API across a process restart
         env:
           AETHER_PROOF_DATABASE_URL: postgresql://proof:proof@127.0.0.1:${{ job.services.postgres.ports[5432] }}/aether_proof
-        run: uv run --locked pytest -v tests/integration/test_local_workflow_proof.py
+        run: uv run --locked --extra dev pytest -v tests/integration/test_local_workflow_proof.py
