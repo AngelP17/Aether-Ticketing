@@ -378,4 +378,4 @@ infrastructure_service | security_spam_block | production_system_integration | u
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).
